@@ -1,4 +1,0 @@
-Use the local official assets from /public/assets only.
-Use SVGs from /assets/svg, color CSS variables from /assets/colors/color-palette.css, and font tokens from /assets/fonts/font-tokens.css.
-Do not fetch Google Drive, Google Fonts, CDN assets, icon libraries, UI kits, or animation libraries at runtime.
-Build the FlowMatrix AI one-page React/Vite landing page with matrix pricing isolation and Bento-to-Accordion state persistence.

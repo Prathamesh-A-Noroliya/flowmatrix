@@ -1,0 +1,162 @@
+Emergency final fix. Deadline is near. Patch the existing project only.
+
+Do not rebuild from scratch.
+Do not redesign the whole website.
+Do not add banned libraries.
+Do not remove required competition features.
+Do not break pricing matrix.
+Do not break pricing isolation.
+Do not break Bento-to-Accordion context lock.
+
+Current issues:
+
+1. npm run build fails because artifacts/flowmatrix-ai/vite.config.js requires PORT environment variable.
+2. Local SVG icons are not visible. They appear as empty colored boxes instead of actual SVG icons.
+3. Bento layout is mostly good now but must remain non-overlapping.
+4. Final UI must be submission-ready.
+
+Fix build error first:
+Open artifacts/flowmatrix-ai/vite.config.js.
+Remove any code that throws an error when process.env.PORT is missing.
+Use safe fallback ports.
+
+Use this logic:
+const port = Number(process.env.PORT || 5173);
+
+server: {
+host: "0.0.0.0",
+port
+}
+
+preview: {
+host: "0.0.0.0",
+port: Number(process.env.PORT || 4173)
+}
+
+Make sure npm run build works without needing PORT.
+
+Then fix SVG icons:
+Use local SVG files from:
+public/assets/svg/
+
+Available icons include:
+arrow-path.svg
+arrow-trending-up.svg
+chart-pie.svg
+cog-8-tooth.svg
+cube-16-solid.svg
+link.svg
+link-solid.svg
+search.svg
+chevron-down.svg
+chevron-up.svg
+chevron-left.svg
+chevron-right.svg
+x-mark.svg
+
+Create or fix:
+src/utils/assetMap.js
+
+Use direct public paths like:
+export const icons = {
+workflow: "/assets/svg/arrow-path.svg",
+trend: "/assets/svg/arrow-trending-up.svg",
+analytics: "/assets/svg/chart-pie.svg",
+automation: "/assets/svg/cog-8-tooth.svg",
+cube: "/assets/svg/cube-16-solid.svg",
+link: "/assets/svg/link.svg",
+search: "/assets/svg/search.svg",
+chevronDown: "/assets/svg/chevron-down.svg",
+chevronUp: "/assets/svg/chevron-up.svg"
+};
+
+Then replace all empty colored icon blocks with real image icons: <img src={icons.workflow} alt="" aria-hidden="true" className="icon-img" />
+
+Use actual img tags or CSS background-image from local assets.
+Do not use icon libraries.
+Do not use external icons.
+Do not use Lucide.
+Do not use FontAwesome.
+
+Icon styling:
+
+* icons must be visible on dark backgrounds
+* set width and height clearly: 18px to 28px
+* use opacity around 0.9
+* if SVGs are dark and invisible, place them inside light/mint circular containers
+* do not rely on CSS color to recolor external SVG img
+* do not leave plain empty squares
+
+Where to add icons:
+Header logo:
+use cube-16-solid.svg or link-solid.svg beside FlowMatrix.ai
+
+Hero trust row:
+Matrix pricing → chart-pie.svg
+Local assets → cube-16-solid.svg
+Native motion → arrow-path.svg
+Semantic DOM → link.svg
+
+Workflow preview:
+Data Sources → link.svg
+Matrix Engine → cog-8-tooth.svg
+Decision Layer → chart-pie.svg
+Activity feed → arrow-path.svg
+
+Bento cards:
+AI Workflow Builder → cog-8-tooth.svg
+Live Data Sync → link.svg
+Predictive Bottleneck Detection → arrow-trending-up.svg
+Auto Reports → chart-pie.svg
+Audit Trail → search.svg
+Smart Routing → arrow-path.svg
+
+Pricing:
+Use small local SVG/check-style icons or CSS check marks.
+Do not make them invisible.
+
+Keep color palette professional:
+
+* Use Oceanic Noir #172B36 as page background.
+* Use Nocturnal Expedition #114C5A for cards/panels.
+* Use Arctic Powder #F1F6F4 for main text.
+* Use Mystic Mint #D9E8E2 for muted surfaces/text.
+* Use Forsythia #FFC801 only for small accents, CTA, badges, dots.
+* Use Deep Saffron #FF9932 only as secondary accent.
+* Do not overuse yellow.
+* Do not make huge yellow text areas.
+* Keep the UI clean, smooth, premium, and professional.
+
+Fix spacing:
+
+* Header must not cover content.
+* Add top padding/margin to main content if header is sticky.
+* No Bento card overlap.
+* No horizontal overflow.
+* Mobile must stay clean.
+
+Pricing must include:
+USD, INR, EUR.
+Monthly and Annual.
+Annual applies 20% discount.
+Formula pill:
+base × billing × discount × FX × tariff
+
+Do not hardcode final prices.
+Keep pricing from pricingMatrix.js.
+Keep isolated refs/textContent update strategy.
+
+Final audit:
+
+1. Run npm run build.
+2. Fix all build errors.
+3. Confirm icons are visible.
+4. Confirm no banned dependencies.
+5. Confirm no external assets.
+6. Confirm Bento does not overlap.
+7. Confirm pricing still works.
+8. Confirm mobile accordion still works.
+9. Confirm active Bento index transfers to mobile accordion.
+10. Finish with build success.
+
+Make the actual code changes now.
