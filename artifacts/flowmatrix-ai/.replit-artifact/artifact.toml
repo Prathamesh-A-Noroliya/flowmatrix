@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "FlowMatrix AI"
+version = "1.0.0"
+id = "artifacts/flowmatrix-ai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22088
+
+[services.development]
+run = "pnpm --filter @workspace/flowmatrix-ai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/flowmatrix-ai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/flowmatrix-ai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22088"
+BASE_PATH = "/"
