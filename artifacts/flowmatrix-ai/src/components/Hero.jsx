@@ -3,38 +3,66 @@ import { SvgIcon } from '../utils/assetMap';
 
 export default function Hero() {
   return (
-    <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-      {/* Background visual elements */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--surface-dark)] opacity-30 rounded-full blur-[120px] pointer-events-none -z-10"></div>
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[var(--accent-primary)] opacity-[0.05] rounded-full blur-[100px] pointer-events-none -z-10"></div>
+    <section className="relative overflow-hidden pt-24 pb-10 md:pt-28 md:pb-12">
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[var(--accent-primary)]/8 blur-[140px]" />
+        <div className="absolute right-[-10%] top-16 h-[420px] w-[420px] rounded-full bg-[var(--accent-secondary)]/10 blur-[120px]" />
+      </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[rgba(217,232,226,0.15)] bg-[rgba(17,76,90,0.3)] mb-8 animate-fade-in">
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-primary)] opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--accent-primary)]"></span>
+      <div className="section-shell relative z-10 text-center">
+        <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[rgba(217,232,226,0.14)] bg-[rgba(17,76,90,0.3)] px-3 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.18)] animate-fade-in">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent-primary)] opacity-70" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--accent-primary)]" />
           </span>
-          <span className="text-xs font-mono text-[var(--panel-light)] uppercase tracking-wider">FlowMatrix Engine v2.0 Live</span>
+          <span className="font-mono text-[0.72rem] uppercase tracking-[0.28em] text-[var(--panel-light)]">
+            FlowMatrix Nexus v2.8 · Live
+          </span>
         </div>
-        
-        <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-8 animate-slide-up" style={{ animationDelay: '100ms' }}>
-          The Control Tower for <br className="hidden md:block" />
+
+        <h1 className="mx-auto mt-8 max-w-4xl text-balance text-5xl font-bold tracking-[-0.045em] md:text-7xl animate-slide-up" style={{ animationDelay: '80ms' }}>
+          The Control Tower for
+          <br className="hidden md:block" />
           <span className="text-gradient">Automated Data Teams</span>
         </h1>
-        
-        <p className="mt-4 text-lg md:text-xl text-[var(--panel-light)] max-w-3xl mx-auto mb-10 leading-relaxed animate-slide-up" style={{ animationDelay: '200ms' }}>
-          Connect scattered data, automate workflows, monitor health, detect bottlenecks, and generate decision-ready reports from a single, unified command center.
+
+        <p className="mx-auto mt-6 max-w-3xl text-balance text-lg leading-relaxed text-[var(--panel-light)] md:text-xl animate-slide-up" style={{ animationDelay: '140ms' }}>
+          Connect scattered data, automate operational workflows, detect bottlenecks, and generate decision-ready reports from a single AI command center.
         </p>
-        
-        <div className="flex flex-col sm:flex-row justify-center items-center gap-4 animate-slide-up" style={{ animationDelay: '300ms' }}>
-          <a href="#pricing" className="btn-primary w-full sm:w-auto px-8 py-4 rounded-md text-lg flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]">
+
+        <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row animate-slide-up" style={{ animationDelay: '200ms' }}>
+          <a href="#pricing" className="btn-primary inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-8 py-4 text-base font-semibold md:text-lg focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]">
             Start Building Free
-            <SvgIcon name="chevronRight" className="w-5 h-5 text-[var(--bg-dark)]" />
+            <SvgIcon name="chevronRight" className="h-5 w-5 text-[var(--bg-dark)]" />
           </a>
-          <a href="#workflow" className="btn-secondary w-full sm:w-auto px-8 py-4 rounded-md text-lg flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--panel-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]">
-            <SvgIcon name="cube16Solid" className="w-5 h-5" />
+          <a href="#workflow" className="btn-secondary inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-8 py-4 text-base font-semibold md:text-lg focus-visible:ring-2 focus-visible:ring-[var(--panel-light)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-dark)]">
+            <SvgIcon name="cube16Solid" className="h-5 w-5" />
             Explore Platform
           </a>
+        </div>
+
+        <div className="mx-auto mt-8 grid max-w-4xl grid-cols-2 gap-3 sm:grid-cols-4 animate-fade-in" style={{ animationDelay: '260ms' }}>
+          {['Matrix pricing', 'Local assets', 'Native motion', 'Semantic DOM'].map((item) => (
+            <div key={item} className="chip-pill justify-center bg-[rgba(241,246,244,0.04)] text-[var(--panel-light)]">
+              {item}
+            </div>
+          ))}
+        </div>
+
+        <div className="glass-panel mx-auto mt-8 max-w-5xl rounded-[1.5rem] border-[rgba(217,232,226,0.12)] px-4 py-4 shadow-[0_18px_70px_rgba(0,0,0,0.24)] md:px-6">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              ['24ms', 'Route latency'],
+              ['99.9%', 'Uptime target'],
+              ['8', 'Live connectors'],
+              ['320px', 'Mobile ready'],
+            ].map(([value, label]) => (
+              <div key={label} className="rounded-2xl border border-[rgba(217,232,226,0.08)] bg-[rgba(17,76,90,0.35)] px-4 py-3 text-left">
+                <div className="font-mono text-2xl font-bold text-[var(--text-light)]">{value}</div>
+                <div className="mt-1 text-[0.72rem] uppercase tracking-[0.26em] text-[var(--panel-light)]">{label}</div>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

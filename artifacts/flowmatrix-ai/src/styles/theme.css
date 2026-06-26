@@ -29,6 +29,8 @@
     min-height: 100vh;
     margin: 0;
     background:
+      repeating-linear-gradient(90deg, rgba(241, 246, 244, 0.025) 0 1px, transparent 1px 84px),
+      repeating-linear-gradient(0deg, rgba(241, 246, 244, 0.025) 0 1px, transparent 1px 84px),
       radial-gradient(circle at top left, rgba(255, 200, 1, 0.14), transparent 30%),
       radial-gradient(circle at top right, rgba(255, 153, 50, 0.1), transparent 26%),
       linear-gradient(180deg, #0f1f28 0%, var(--bg-dark) 100%);
@@ -96,6 +98,70 @@
   .glass-panel-hover:hover {
     background: rgba(17, 76, 90, 0.6);
     border-color: rgba(255, 200, 1, 0.3);
+  }
+
+  .section-shell {
+    width: min(1180px, calc(100% - 2rem));
+    margin-inline: auto;
+  }
+
+  .chip-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 30px;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 232, 226, 0.14);
+    background: rgba(241, 246, 244, 0.05);
+    color: var(--panel-light);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mini-visual-shell {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 1px solid rgba(217, 232, 226, 0.1);
+    background:
+      radial-gradient(circle at top left, rgba(255, 200, 1, 0.12), transparent 45%),
+      linear-gradient(180deg, rgba(17, 76, 90, 0.5), rgba(17, 43, 54, 0.45));
+  }
+
+  .mini-rail {
+    background: linear-gradient(90deg, transparent, rgba(255, 200, 1, 0.7), transparent);
+  }
+
+  .mini-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--accent-primary);
+    box-shadow: 0 0 0 6px rgba(255, 200, 1, 0.08);
+  }
+
+  .mini-check {
+    position: relative;
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(217, 232, 226, 0.28);
+    background: rgba(241, 246, 244, 0.05);
+  }
+
+  .mini-check::after {
+    content: '';
+    position: absolute;
+    left: 0.25rem;
+    top: 0.08rem;
+    width: 0.22rem;
+    height: 0.45rem;
+    border-right: 2px solid var(--accent-primary);
+    border-bottom: 2px solid var(--accent-primary);
+    transform: rotate(45deg);
   }
 
   .text-gradient {

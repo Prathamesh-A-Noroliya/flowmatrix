@@ -18,3 +18,9 @@ html {
     transform: none !important;
   }
 }
+
+@media (max-width: 767px) {
+  .section-shell {
+    width: min(100%, calc(100% - 1rem));
+  }
+}
