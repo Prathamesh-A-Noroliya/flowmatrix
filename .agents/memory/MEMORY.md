@@ -1,0 +1,1 @@
+- [Public asset CSS imports](vite-public-asset-imports.md) — Vite can misread `/assets/...` CSS imports; keep public tokens local.
