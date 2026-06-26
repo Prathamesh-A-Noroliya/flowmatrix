@@ -1,0 +1,322 @@
+You are performing a senior-level competition polish pass on the existing FlowMatrix AI React + Vite landing page.
+
+This is not a rebuild. This is a surgical upgrade.
+
+Current issue:
+The page is technically started but visually underfilled. The hero has too much empty space, the workflow preview feels basic, and the Bento cards have large empty areas. The page must feel like a premium enterprise AI SaaS product, not a generated template.
+
+Your job:
+Improve the current site to a competition-winning visual and engineering standard while preserving all required competition logic.
+
+ABSOLUTE RULES:
+
+* Do not create a new project.
+* Do not delete the existing project.
+* Do not add routes.
+* Do not add backend/auth/dashboard.
+* Do not add banned libraries.
+* Do not break PricingEngine.
+* Do not break Bento-to-Accordion behavior.
+* Do not use external images/icons/fonts/CDNs.
+* Do not import Google Fonts.
+* Do not use Shadcn, Radix, Headless UI, Framer Motion, GSAP, Tailwind UI, Material UI, Chakra UI, Ant Design, Bootstrap components, icon libraries, or animation libraries.
+* Use only local assets from public/assets.
+* Use native CSS transitions/keyframes only.
+
+Official palette:
+
+* Arctic Powder: #F1F6F4
+* Forsythia: #FFC801
+* Nocturnal Expedition: #114C5A
+* Mystic Mint: #D9E8E2
+* Deep Saffron: #FF9932
+* Oceanic Noir: #172B36
+
+Typography:
+
+* Inter token for body/UI.
+* JetBrains Mono token for headings, badges, metrics, and technical labels.
+* Do not import fonts externally.
+
+Files to inspect and patch:
+
+* src/components/Hero.jsx
+* src/components/WorkflowPreview.jsx
+* src/components/SocialProof.jsx
+* src/components/FeatureBentoAccordion.jsx
+* src/components/PricingEngine.jsx
+* src/components/SecurityStrip.jsx
+* src/components/Testimonials.jsx
+* src/components/FinalCTA.jsx
+* src/styles/theme.css
+* src/styles/motion.css
+* src/styles/responsive.css
+* src/App.jsx
+* index.html
+* README.md
+
+Do not touch package.json unless removing a banned dependency.
+
+DESIGN TARGET:
+The final page should feel like a premium AI infrastructure landing page: dense enough to feel complete, clean enough to feel expensive, and technically disciplined enough to pass judge inspection.
+
+The visual style should be:
+
+* dark enterprise SaaS
+* compact but spacious
+* glassmorphism
+* bento grid
+* tactical yellow/orange accents
+* teal/navy control-room aesthetic
+* crisp typography
+* rich micro-details
+* no large empty cards
+* no blank hero gaps
+* no toy-like visuals
+
+HERO PATCH:
+Make the first fold look complete and premium.
+
+Requirements:
+
+1. Reduce excessive vertical empty space.
+2. Keep the hero centered but tighter.
+3. Add a compact top badge:
+   FlowMatrix Nexus v2.8 · Live
+4. Use this headline:
+   The Control Tower for
+   Automated Data Teams
+5. Keep “Automated Data Teams” highlighted with Forsythia/Deep Saffron gradient.
+6. Improve subtext:
+   Connect scattered data, automate operational workflows, detect bottlenecks, and generate decision-ready reports from a single AI command center.
+7. Add CTA buttons:
+   Start Building Free
+   Explore Platform
+8. Add a compact trust row below CTAs:
+   Matrix pricing
+   Local assets
+   Native motion
+   Semantic DOM
+9. The hero and workflow preview together should feel like one polished product intro, not two disconnected blocks.
+
+WORKFLOW PREVIEW PATCH:
+Upgrade the preview into a premium “AI Operations Console.”
+
+It must include:
+
+* Browser-like top bar
+* Status chip: Healthy
+* Active pipeline path label
+* Three connected core nodes:
+  Data Sources → Matrix Engine → Decision Layer
+* Animated connector lines using CSS only
+* Small pulse nodes using CSS only
+* Activity feed rows:
+  Sync CRM records
+  Normalize SQL table
+  Route anomaly alert
+  Generate report
+* Mini status metrics:
+  24ms route
+  99.9% uptime
+  8 connectors
+* Use at least 3 local SVGs from public/assets/svg as small UI icons.
+* Keep it compact; do not make the hero extremely tall.
+
+SOCIAL PROOF PATCH:
+Make metric cards richer and less generic.
+
+Each metric card must include:
+
+* metric value
+* title
+* one-line explanation
+* small CSS indicator bar/dot
+* no fake real-company claims
+
+Use:
+
+1. 42% — Faster reporting cycles
+2. 3.8x — Workflow throughput
+3. 12K+ — Automated tasks processed
+4. 99.9% — Workflow uptime
+
+Label the section:
+Demo performance indicators
+
+BENTO PATCH — MOST IMPORTANT VISUAL FIX:
+The current Bento cards are too empty. Replace empty card bodies with useful product visuals.
+
+Every Bento card must include:
+
+* local SVG icon
+* title
+* short description
+* 3 feature chips
+* one mini visual made with CSS/HTML
+* one metric label
+
+Do not leave any large blank areas.
+
+Use this exact content:
+
+1. AI Workflow Builder
+   Description: Create automated workflows from plain-language instructions.
+   Chips: Prompt-to-flow, Rules, Triggers
+   Metric: 12 workflows generated
+   Mini visual: three connected workflow blocks
+
+2. Live Data Sync
+   Description: Connect spreadsheets, APIs, databases, and internal tools into one automation layer.
+   Chips: CRM, SQL, Sheets, APIs
+   Metric: 8 live connectors
+   Mini visual: sync rows with green/yellow status dots
+
+3. Predictive Bottleneck Detection
+   Description: Detect workflow delays and data anomalies before they impact operations.
+   Chips: Risk signals, Delay alerts, Forecasting
+   Metric: 94% confidence
+   Mini visual: mini CSS trend chart
+
+4. Auto Reports
+   Description: Generate executive-ready reports, summaries, and alerts without manual formatting.
+   Chips: Weekly ops, Alerts, Executive summary
+   Metric: 3.8x faster reporting
+   Mini visual: report document preview
+
+5. Audit Trail
+   Description: Track every automation, change, decision, and data transformation.
+   Chips: Logs, Versioning, Compliance
+   Metric: 100% traceable
+   Mini visual: audit timeline rows
+
+6. Smart Routing
+   Description: Route tasks, alerts, and outputs to the right team, tool, or dashboard.
+   Chips: Teams, Tools, Alerts
+   Metric: 24ms routing logic
+   Mini visual: routing nodes
+
+Desktop Bento:
+
+* Use mixed-size card layout.
+* Largest card must contain the richest mini-dashboard.
+* No card should be more than 20% empty.
+* Use article elements.
+* Use hover/focus states.
+* Preserve activeIndexRef tracking.
+* Hover/focus transition must stay 150ms–200ms ease-out.
+
+Mobile Accordion:
+
+* Preserve the same content.
+* Do not hide all mini visuals on mobile.
+* Use aria-expanded and aria-controls.
+* Preserve context-lock behavior:
+  hover/focus a desktop Bento card → resize to mobile → same accordion panel opens.
+* Use matchMedia("(max-width: 767px)") and activeIndexRef.
+* Do not move this state to App.jsx.
+
+PRICING PATCH:
+Make pricing visually premium without breaking the isolation logic.
+
+Requirements:
+
+* Keep pricing matrix from pricingMatrix.js.
+* No hardcoded final displayed prices.
+* Keep refs/textContent strategy for price updates.
+* Do not use App-level state.
+* Add formula pill:
+  base × billing × discount × FX × tariff
+* Add Annual billing note:
+  Annual applies a 20% matrix discount
+* Growth card should be visually highlighted with “Most Popular.”
+* Add small local SVG or CSS check indicators.
+* Keep price update logic isolated.
+
+TESTIMONIALS PATCH:
+Make testimonial cards more credible and visually polished.
+
+Use:
+
+1. Data Operations Lead
+   Quote: FlowMatrix makes our reporting layer feel less like manual cleanup and more like an operating system.
+
+2. RevOps Manager
+   Quote: The pricing and workflow controls are instant, clear, and built for fast-moving teams.
+
+3. Automation Architect
+   Quote: The Bento-to-Accordion behavior shows the kind of product detail we expect from serious frontend systems.
+
+Do not use fake big company names.
+
+SECURITY STRIP PATCH:
+Make it a technical compliance strip with five compact items:
+
+* Local asset compliance
+* Native CSS motion
+* Semantic DOM
+* Pricing isolation
+* Responsive context lock
+
+VISUAL DENSITY RULES:
+
+* Remove large empty vertical gaps.
+* Reduce oversized blank card interiors.
+* Add useful UI details instead of filler text.
+* Do not overcrowd.
+* All content must remain readable.
+* Minimum practical text size should stay readable on mobile.
+* Maintain strong contrast.
+
+CSS PATCH:
+In theme/motion/responsive CSS:
+
+1. Add subtle radial gradients.
+2. Add lightweight grid background using CSS only.
+3. Add glass card utility classes.
+4. Add chip styles.
+5. Add mini-visual styles.
+6. Add focus-visible styles.
+7. Add prefers-reduced-motion.
+8. Ensure no horizontal overflow.
+9. Ensure mobile starts at 320px.
+
+MOTION RULES:
+
+* Hover/toggle: 150ms–200ms ease-out.
+* Accordion/layout: 300ms–400ms ease-in-out.
+* Entry animation total under 500ms.
+* Use transform and opacity when possible.
+* No blocking loader.
+* No animation library.
+
+SEO AND SEMANTIC CHECK:
+Verify:
+
+* index.html has title, description, viewport, OG title, OG description, OG type, theme-color.
+* App uses header, nav, main, section, article, footer.
+* Important text is real HTML text.
+* Interactive controls are real buttons.
+* Accordion has correct aria-expanded and aria-controls.
+
+BUILD CHECK:
+After edits, run:
+npm run build
+
+Fix any build errors.
+
+ACCEPTANCE CRITERIA:
+The task is complete only when:
+
+1. First screen looks premium and intentional.
+2. Bento section has no empty-looking cards.
+3. Every Bento card has content, chips, metric, and mini visual.
+4. Pricing section still calculates from matrix.
+5. Pricing toggles update price text without global state.
+6. Bento desktop works.
+7. Accordion mobile works.
+8. Desktop active index transfers to mobile accordion.
+9. No external assets or banned libraries were added.
+10. npm run build succeeds.
+
+Make the actual code changes now. Do not just explain.
