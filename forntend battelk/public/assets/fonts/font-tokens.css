@@ -1,0 +1,7 @@
+/* Font tokens based on fonts.pdf.
+   No actual font files were uploaded here.
+   If you add local .woff2 files later, define @font-face above these variables. */
+:root {
+  --font-heading: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
