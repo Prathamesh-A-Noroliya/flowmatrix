@@ -1,41 +1,37 @@
 import { createElement } from 'react';
 
+const assetBase = `${import.meta.env.BASE_URL || '/'}assets/svg/`;
+
 export const AssetMap = {
-  arrowPath: '/assets/svg/arrow-path.svg',
-  arrowTrendingUp: '/assets/svg/arrow-trending-up.svg',
-  automation: '/assets/svg/cog-8-tooth.svg',
-  chartPie: '/assets/svg/chart-pie.svg',
-  analytics: '/assets/svg/chart-pie.svg',
-  chevronDown: '/assets/svg/chevron-down.svg',
-  chevronLeft: '/assets/svg/chevron-left.svg',
-  chevronRight: '/assets/svg/chevron-right.svg',
-  chevronUpSolid: '/assets/svg/chevron-up-solid.svg',
-  chevronUp: '/assets/svg/chevron-up.svg',
-  cog8Tooth: '/assets/svg/cog-8-tooth.svg',
-  workflow: '/assets/svg/cog-8-tooth.svg',
-  cube16Solid: '/assets/svg/cube-16-solid.svg',
-  cube: '/assets/svg/cube-16-solid.svg',
-  linkSolid: '/assets/svg/link-solid.svg',
-  link: '/assets/svg/link.svg',
-  search: '/assets/svg/search.svg',
-  xMark: '/assets/svg/x-mark.svg',
+  arrowPath: `${assetBase}arrow-path.svg`,
+  arrowTrendingUp: `${assetBase}arrow-trending-up.svg`,
+  automation: `${assetBase}cog-8-tooth.svg`,
+  chartPie: `${assetBase}chart-pie.svg`,
+  analytics: `${assetBase}chart-pie.svg`,
+  chevronDown: `${assetBase}chevron-down.svg`,
+  chevronLeft: `${assetBase}chevron-left.svg`,
+  chevronRight: `${assetBase}chevron-right.svg`,
+  chevronUpSolid: `${assetBase}chevron-up-solid.svg`,
+  chevronUp: `${assetBase}chevron-up.svg`,
+  cog8Tooth: `${assetBase}cog-8-tooth.svg`,
+  workflow: `${assetBase}cog-8-tooth.svg`,
+  cube16Solid: `${assetBase}cube-16-solid.svg`,
+  cube: `${assetBase}cube-16-solid.svg`,
+  linkSolid: `${assetBase}link-solid.svg`,
+  link: `${assetBase}link.svg`,
+  search: `${assetBase}search.svg`,
+  xMark: `${assetBase}x-mark.svg`,
 };
 
 export const SvgIcon = ({ name, className = 'w-6 h-6', alt = '' }) =>
-  createElement('span', {
-    className: `inline-block ${className}`,
-    style: {
-      maskImage: `url(${AssetMap[name]})`,
-      WebkitMaskImage: `url(${AssetMap[name]})`,
-      maskSize: 'contain',
-      WebkitMaskSize: 'contain',
-      maskRepeat: 'no-repeat',
-      WebkitMaskRepeat: 'no-repeat',
-      maskPosition: 'center',
-      WebkitMaskPosition: 'center',
-      backgroundColor: 'currentColor',
-    },
-    'aria-label': alt || undefined,
-    'aria-hidden': alt ? 'false' : 'true',
-    role: alt ? 'img' : 'presentation',
-  });
+  AssetMap[name]
+    ? createElement('img', {
+        src: AssetMap[name],
+        alt,
+        className: `inline-block object-contain align-middle ${className}`,
+        loading: 'lazy',
+        decoding: 'async',
+        'aria-hidden': alt ? 'false' : 'true',
+        role: alt ? 'img' : 'presentation',
+      })
+    : null;

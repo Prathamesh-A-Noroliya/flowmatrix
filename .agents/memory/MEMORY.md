@@ -1,2 +1,3 @@
 - [Public asset CSS imports](vite-public-asset-imports.md) — Vite can misread `/assets/...` CSS imports; keep public tokens local.
 - [Bento grid layout stability](bento-grid-layout.md) — keep premium feature cards on explicit spans; dense masonry can look like overlap.
+- [Artifact static asset paths](artifact-static-assets.md) — local preview assets need artifact/public and BASE_URL-prefixed URLs to avoid broken images.
