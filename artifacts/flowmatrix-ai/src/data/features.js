@@ -7,7 +7,7 @@ export const features = [
     metric: '12 workflows generated',
     chips: ['Prompt-to-flow', 'Rules', 'Triggers'],
     visual: 'workflow',
-    span: 'col-span-12 lg:col-span-7 row-span-2',
+    span: 'md:col-span-2 xl:col-span-2',
   },
   {
     id: 'f2',
@@ -17,7 +17,7 @@ export const features = [
     metric: '8 live connectors',
     chips: ['CRM', 'SQL', 'Sheets', 'APIs'],
     visual: 'sync',
-    span: 'col-span-12 sm:col-span-6 lg:col-span-5',
+    span: '',
   },
   {
     id: 'f3',
@@ -27,7 +27,7 @@ export const features = [
     metric: '94% confidence',
     chips: ['Risk signals', 'Delay alerts', 'Forecasting'],
     visual: 'trend',
-    span: 'col-span-12 sm:col-span-6 lg:col-span-5',
+    span: '',
   },
   {
     id: 'f4',
@@ -37,7 +37,7 @@ export const features = [
     metric: '3.8x faster reporting',
     chips: ['Weekly ops', 'Alerts', 'Executive summary'],
     visual: 'report',
-    span: 'col-span-12 lg:col-span-4 row-span-2',
+    span: '',
   },
   {
     id: 'f5',
@@ -47,7 +47,7 @@ export const features = [
     metric: '100% traceable',
     chips: ['Logs', 'Versioning', 'Compliance'],
     visual: 'audit',
-    span: 'col-span-12 sm:col-span-6 lg:col-span-4',
+    span: '',
   },
   {
     id: 'f6',
@@ -57,6 +57,6 @@ export const features = [
     metric: '24ms routing logic',
     chips: ['Teams', 'Tools', 'Alerts'],
     visual: 'routing',
-    span: 'col-span-12 sm:col-span-6 lg:col-span-8',
+    span: '',
   },
 ];

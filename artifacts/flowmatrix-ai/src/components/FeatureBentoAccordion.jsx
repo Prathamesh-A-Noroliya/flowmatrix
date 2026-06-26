@@ -254,7 +254,7 @@ export default function FeatureBentoAccordion() {
           })}
         </div>
       ) : (
-        <div className="grid grid-flow-dense grid-cols-12 gap-5 auto-rows-[180px]">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3 items-stretch">
           {desktopCards.map((feature, index) => (
             <article
               key={feature.id}
@@ -271,7 +271,7 @@ export default function FeatureBentoAccordion() {
                 }
               }}
             >
-              <div className="flex h-full flex-col">
+              <div className="flex h-full min-h-[260px] flex-col">
                 <div className="flex items-start justify-between gap-4">
                   <div className={`flex h-12 w-12 items-center justify-center rounded-2xl border border-[rgba(217,232,226,0.1)] transition-colors duration-200 ${activeIndex === index ? 'bg-[var(--accent-primary)] text-[var(--bg-dark)]' : 'bg-[rgba(17,76,90,0.8)] text-[var(--panel-light)] group-hover:text-[var(--accent-primary)]'}`}>
                     <SvgIcon name={feature.icon} className="h-6 w-6" />

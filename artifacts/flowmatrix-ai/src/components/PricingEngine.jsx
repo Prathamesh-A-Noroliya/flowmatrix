@@ -22,7 +22,8 @@ export default function PricingEngine() {
     }
   }, [billingCycle, currency]);
 
-  const symbol = currency === 'usd' ? '$' : '€';
+  const symbols = { usd: '$', inr: '₹', eur: '€' };
+  const symbol = symbols[currency];
 
   return (
     <section id="pricing" className="relative bg-[rgba(17,76,90,0.05)] py-24">
@@ -67,6 +68,13 @@ export default function PricingEngine() {
                 aria-pressed={currency === 'usd'}
               >
                 USD ($)
+              </button>
+              <button 
+                onClick={() => setCurrency('inr')}
+                className={`rounded-md px-4 py-2 text-sm font-medium transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${currency === 'inr' ? 'bg-[rgba(17,76,90,0.8)] text-[var(--text-light)]' : 'text-[var(--panel-light)] hover:text-[var(--text-light)]'}`}
+                aria-pressed={currency === 'inr'}
+              >
+                INR (₹)
               </button>
               <button 
                 onClick={() => setCurrency('eur')}

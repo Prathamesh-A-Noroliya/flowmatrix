@@ -1,1 +1,2 @@
 - [Public asset CSS imports](vite-public-asset-imports.md) — Vite can misread `/assets/...` CSS imports; keep public tokens local.
+- [Bento grid layout stability](bento-grid-layout.md) — keep premium feature cards on explicit spans; dense masonry can look like overlap.
